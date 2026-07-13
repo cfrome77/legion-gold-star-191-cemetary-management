@@ -1,0 +1,21 @@
+
+> tmp-app@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.10 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.0.2:3000
+- Environments: .env
+✓ Ready in 590ms
+
+○ Compiling / ...
+ HEAD / 200 in 7.8s (next.js: 3.5s, application-code: 4.3s)
+ GET / 200 in 191ms (next.js: 7ms, application-code: 184ms)
+ GET /about 200 in 807ms (next.js: 737ms, application-code: 71ms)
+ GET /admin/login 200 in 1302ms (next.js: 1117ms, application-code: 185ms)
+ GET /admin 200 in 1566ms (next.js: 1017ms, application-code: 549ms)
+ POST /admin/login 303 in 1816ms (next.js: 10ms, application-code: 1806ms)
+  └─ ƒ loginAction({"error":""}, {}) in 195ms src/actions/auth.ts
+ GET /admin/cemeteries 200 in 1478ms (next.js: 1238ms, application-code: 240ms)
+ GET /admin/users 200 in 2.5s (next.js: 1089ms, application-code: 1380ms)
+ GET /admin 200 in 1267ms (next.js: 13ms, application-code: 1254ms)

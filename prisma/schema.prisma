@@ -1,0 +1,68 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id           String    @id @default(uuid())
+  username     String    @unique
+  passwordHash String
+  name         String
+  role         String    // "ADMIN" or "EDITOR"
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  sessions     Session[]
+}
+
+model Session {
+  id        String   @id @default(uuid())
+  userId    String
+  expiresAt DateTime
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Cemetery {
+  id             String     @id @default(uuid())
+  name           String
+  address        String
+  gpsCoordinates String
+  description    String
+  contactInfo    String
+  operatingHours String
+  status         String     // "ACTIVE" or "INACTIVE"
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+  memorials      Memorial[]
+  photos         Photo[]
+}
+
+model Memorial {
+  id                     String   @id @default(uuid())
+  cemeteryId             String
+  name                   String
+  description            String
+  locationWithinCemetery String
+  historicalNotes        String
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+  cemetery               Cemetery @relation(fields: [cemeteryId], references: [id], onDelete: Cascade)
+  photos                 Photo[]
+}
+
+model Photo {
+  id         String    @id @default(uuid())
+  url        String
+  filename   String
+  cemeteryId String?
+  memorialId String?
+  createdAt  DateTime  @default(now())
+  cemetery   Cemetery? @relation(fields: [cemeteryId], references: [id], onDelete: Cascade)
+  memorial   Memorial? @relation(fields: [memorialId], references: [id], onDelete: Cascade)
+}
