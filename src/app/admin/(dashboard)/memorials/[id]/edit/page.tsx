@@ -24,7 +24,7 @@ export default async function EditMemorialPage({ params }: PageProps) {
       },
     }),
     db.cemetery.findMany({
-      select: { id: true, name: true },
+      select: { id: true, name: true, plotMapUrl: true },
       orderBy: { name: "asc" },
     }),
   ]);
@@ -37,10 +37,10 @@ export default async function EditMemorialPage({ params }: PageProps) {
     <div className="space-y-8">
       <div>
         <h1 className="text-3xl font-bold text-slate-950 font-serif leading-none mb-2">
-          Edit Memorial
+          Edit Memorial / Veteran Grave
         </h1>
         <p className="text-sm text-slate-600">
-          Modify the name, location context, description, historical notes, and manage associated photos.
+          Modify the name, location context, type, coordinates, description, historical notes, and manage associated photos.
         </p>
       </div>
 

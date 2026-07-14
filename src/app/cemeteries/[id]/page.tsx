@@ -2,7 +2,10 @@ import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import db from "@/lib/db";
-import { MapPin, Award, Clock, Phone, ArrowLeft, Heart } from "lucide-react";
+import { validateSession } from "@/lib/auth";
+import { MapPin, Clock, Phone, ArrowLeft, Heart } from "lucide-react";
+import CemeteryInteractivePortal from "./CemeteryInteractivePortal";
+import CemeteryLeafletMap from "./CemeteryLeafletMap";
 
 export const dynamic = "force-dynamic";
 
@@ -13,6 +16,9 @@ interface PageProps {
 export default async function PublicCemeteryDetailPage({ params }: PageProps) {
   const resolvedParams = await params;
   const { id } = resolvedParams;
+
+  const sessionUser = await validateSession();
+  const isAuthorized = !!sessionUser;
 
   const cemetery = await db.cemetery.findUnique({
     where: { id },
@@ -39,7 +45,7 @@ export default async function PublicCemeteryDetailPage({ params }: PageProps) {
           <div className="flex items-center space-x-3">
             <Link
               href="/"
-              className="inline-flex items-center space-x-2 text-slate-300 hover:text-white transition-colors"
+              className="inline-flex items-center space-x-2 text-slate-300 hover:text-white transition-colors animate-fadeIn"
             >
               <ArrowLeft className="h-5 w-5" />
               <span className="text-sm font-semibold">Back to Cemeteries</span>
@@ -85,7 +91,7 @@ export default async function PublicCemeteryDetailPage({ params }: PageProps) {
 
         {/* Details Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-          {/* Left Columns: Main Info (History, Photos, Memorials) */}
+          {/* Left Columns: Main Info (History, Photos, Interactive Portal) */}
           <div className="lg:col-span-2 space-y-12">
             {/* Historical Details */}
             <section className="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-xs space-y-4">
@@ -124,56 +130,13 @@ export default async function PublicCemeteryDetailPage({ params }: PageProps) {
               </section>
             )}
 
-            {/* Memorial Locations */}
-            <section className="space-y-6">
-              <div className="border-b border-slate-200 pb-3">
-                <h3 className="text-2xl font-bold font-serif text-slate-950 flex items-center">
-                  <Award className="h-6 w-6 mr-2 text-amber-500" />
-                  <span>Memorial Sections & Plaques ({cemetery.memorials.length})</span>
-                </h3>
-                <p className="text-xs text-slate-500 mt-1">
-                  Documented monuments and special areas commemorating service.
-                </p>
-              </div>
-
-              {cemetery.memorials.length === 0 ? (
-                <div className="bg-white border border-slate-200 rounded-2xl p-8 text-center text-slate-500 shadow-xs">
-                  <Award className="h-8 w-8 text-slate-300 mx-auto mb-2" />
-                  <p className="text-sm font-medium">No memorials documented yet.</p>
-                  <p className="text-xs text-slate-400 mt-1">Check back later as our Legion officers update records.</p>
-                </div>
-              ) : (
-                <div className="grid grid-cols-1 gap-6">
-                  {cemetery.memorials.map((mem) => (
-                    <div
-                      key={mem.id}
-                      className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs hover:border-blue-200 transition-all space-y-4"
-                    >
-                      <div>
-                        <h4 className="text-lg font-bold text-blue-950 font-serif">{mem.name}</h4>
-                        <p className="text-xs text-slate-500 flex items-center mt-1">
-                          <MapPin className="h-3.5 w-3.5 mr-1 text-slate-400" />
-                          <span>Location context: <span className="font-semibold text-slate-700">{mem.locationWithinCemetery || "Main Grounds"}</span></span>
-                        </p>
-                      </div>
-
-                      {mem.description && (
-                        <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-line bg-slate-50 p-4 rounded-xl">
-                          {mem.description}
-                        </p>
-                      )}
-
-                      {mem.historicalNotes && (
-                        <div className="text-xs text-slate-600 bg-amber-50 border border-amber-100 p-4 rounded-xl leading-relaxed">
-                          <span className="font-bold text-amber-900 block mb-1">Historical Notes / Veteran Context</span>
-                          {mem.historicalNotes}
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              )}
-            </section>
+            {/* Interactive Grave & Memorial Portal */}
+            <CemeteryInteractivePortal
+              memorials={cemetery.memorials}
+              plotMapUrl={cemetery.plotMapUrl}
+              isAuthorized={isAuthorized}
+              cemeteryId={id}
+            />
           </div>
 
           {/* Right Column: Sidebar (Operating Info, Contact, Location Map) */}
@@ -213,6 +176,14 @@ export default async function PublicCemeteryDetailPage({ params }: PageProps) {
                 </div>
               )}
             </div>
+
+            {/* Live Interactive Leaflet Satellite Map */}
+            {cemetery.gpsCoordinates && (
+              <CemeteryLeafletMap
+                gpsCoordinates={cemetery.gpsCoordinates}
+                cemeteryName={cemetery.name}
+              />
+            )}
 
             {/* Legion Post commitment card */}
             <div className="bg-gradient-to-br from-blue-900 to-blue-950 text-white rounded-2xl p-6 shadow-md border-b-4 border-amber-500 space-y-4">

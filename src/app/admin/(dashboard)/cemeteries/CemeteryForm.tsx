@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useTransition } from "react";
+import React, { useTransition, useState } from "react";
 import { saveCemeteryAction } from "@/app/actions/cms";
-import { MapPin, Info, Phone, Clock, FileText, ChevronLeft } from "lucide-react";
+import { MapPin, Info, Phone, Clock, FileText, ChevronLeft, Map as MapIcon, Trash2 } from "lucide-react";
 
 interface CemeteryFormProps {
   id?: string;
@@ -14,20 +14,39 @@ interface CemeteryFormProps {
     contactInfo: string;
     operatingHours: string;
     status: string;
+    plotMapUrl: string | null;
   };
 }
 
 export default function CemeteryForm({ id, initialData }: CemeteryFormProps) {
   const [isPending, startSaving] = useTransition();
+  const [deletePlotMap, setDeletePlotMap] = useState(false);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(initialData?.plotMapUrl || null);
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
+    if (deletePlotMap) {
+      formData.append("deletePlotMap", "true");
+    }
     startSaving(() => {
       saveCemeteryAction(id || null, formData).catch((error) => {
         alert(error instanceof Error ? error.message : "Error saving cemetery.");
       });
     });
+  };
+
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      setDeletePlotMap(false);
+      setPreviewUrl(URL.createObjectURL(file));
+    }
+  };
+
+  const handleRemovePlotMap = () => {
+    setDeletePlotMap(true);
+    setPreviewUrl(null);
   };
 
   return (
@@ -51,7 +70,7 @@ export default function CemeteryForm({ id, initialData }: CemeteryFormProps) {
       </div>
 
       {/* Form */}
-      <form onSubmit={handleSubmit} className="p-6 space-y-6">
+      <form onSubmit={handleSubmit} className="p-6 space-y-6" encType="multipart/form-data">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Cemetery Name */}
           <div className="col-span-2">
@@ -165,6 +184,46 @@ export default function CemeteryForm({ id, initialData }: CemeteryFormProps) {
                 placeholder="e.g. Sunrise to Sunset, 8 AM - 6 PM"
                 className="w-full pl-10 pr-3 py-2 border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-blue-800"
               />
+            </div>
+          </div>
+
+          {/* Cemetery Plot Map Upload */}
+          <div className="col-span-2 border-t border-slate-200 pt-6">
+            <label className="block text-sm font-semibold text-slate-700 mb-1">
+              Cemetery Plot Map (Image File)
+            </label>
+            <p className="text-xs text-slate-500 mb-3">
+              Upload an old paper map, drawing, or custom satellite image of the plots/sections. This allows interactive coordinate pinning.
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+              <label className="inline-flex items-center space-x-2 bg-slate-100 hover:bg-slate-200 text-slate-800 px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer border border-slate-300 transition-colors">
+                <MapIcon className="h-4 w-4 text-slate-600" />
+                <span>Choose Plot Map File</span>
+                <input
+                  type="file"
+                  name="plotMap"
+                  accept="image/png, image/jpeg, image/webp, image/gif"
+                  onChange={handleFileChange}
+                  className="hidden"
+                />
+              </label>
+
+              {previewUrl && (
+                <div className="flex items-center space-x-3 bg-slate-50 p-2 rounded-lg border border-slate-200">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={previewUrl} alt="Plot Map Preview" className="h-12 w-12 object-cover rounded-md border border-slate-300" />
+                  <span className="text-xs text-slate-600 font-medium truncate max-w-xs">Plot Map Active</span>
+                  <button
+                    type="button"
+                    onClick={handleRemovePlotMap}
+                    className="p-1.5 hover:bg-red-50 text-red-600 hover:text-red-700 rounded-md transition-colors cursor-pointer"
+                    title="Remove Plot Map"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </div>
+              )}
             </div>
           </div>
 
