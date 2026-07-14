@@ -40,3 +40,7 @@
  POST /admin/login 303 in 406ms (next.js: 7ms, application-code: 399ms)
   └─ ƒ loginAction({"error":""}, {}) in 171ms src/actions/auth.ts
  GET /cemeteries/dc29dfed-f7a4-4faa-a666-f8307e327123 200 in 202ms (next.js: 26ms, application-code: 176ms)
+✓ Compiled in 1352ms
+ GET /cemeteries/dc29dfed-f7a4-4faa-a666-f8307e327123 200 in 4.3s (next.js: 2.4s, application-code: 1926ms)
+✓ Compiled in 272ms
+✓ Compiled in 337ms

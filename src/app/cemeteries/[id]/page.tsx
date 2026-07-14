@@ -5,6 +5,7 @@ import db from "@/lib/db";
 import { validateSession } from "@/lib/auth";
 import { MapPin, Clock, Phone, ArrowLeft, Heart } from "lucide-react";
 import CemeteryInteractivePortal from "./CemeteryInteractivePortal";
+import CemeteryLeafletMap from "./CemeteryLeafletMap";
 
 export const dynamic = "force-dynamic";
 
@@ -175,6 +176,14 @@ export default async function PublicCemeteryDetailPage({ params }: PageProps) {
                 </div>
               )}
             </div>
+
+            {/* Live Interactive Leaflet Satellite Map */}
+            {cemetery.gpsCoordinates && (
+              <CemeteryLeafletMap
+                gpsCoordinates={cemetery.gpsCoordinates}
+                cemeteryName={cemetery.name}
+              />
+            )}
 
             {/* Legion Post commitment card */}
             <div className="bg-gradient-to-br from-blue-900 to-blue-950 text-white rounded-2xl p-6 shadow-md border-b-4 border-amber-500 space-y-4">
