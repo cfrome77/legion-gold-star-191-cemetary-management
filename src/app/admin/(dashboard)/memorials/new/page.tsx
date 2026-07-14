@@ -36,6 +36,7 @@ export default async function NewMemorialPage({ searchParams }: PageProps) {
     militaryRank: null,
     mapX: prefilledMapX,
     mapY: prefilledMapY,
+    findAGraveUrl: null,
   } : undefined;
 
   return (

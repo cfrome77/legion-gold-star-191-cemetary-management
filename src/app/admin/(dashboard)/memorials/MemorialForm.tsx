@@ -2,7 +2,7 @@
 
 import React, { useTransition, useState } from "react";
 import { saveMemorialAction } from "@/app/actions/cms";
-import { MapPin, FileText, ChevronLeft, Award, Calendar, Shield, Crosshair, Trash2 } from "lucide-react";
+import { MapPin, FileText, ChevronLeft, Award, Calendar, Shield, Crosshair, Trash2, Link as LinkIcon } from "lucide-react";
 
 interface MemorialFormProps {
   id?: string;
@@ -13,12 +13,13 @@ interface MemorialFormProps {
     description: string;
     historicalNotes: string;
     type: string;
-    birthDate: string | null;
-    deathDate: string | null;
-    militaryBranch: string | null;
-    militaryRank: string | null;
-    mapX: number | null;
-    mapY: number | null;
+    birthDate?: string | null;
+    deathDate?: string | null;
+    militaryBranch?: string | null;
+    militaryRank?: string | null;
+    mapX?: number | null;
+    mapY?: number | null;
+    findAGraveUrl?: string | null;
   };
   cemeteries: {
     id: string;
@@ -349,6 +350,29 @@ export default function MemorialForm({ id, initialData, cemeteries }: MemorialFo
               </div>
             </div>
           )}
+
+          {/* Find a Grave URL */}
+          <div className="col-span-2 border-t border-slate-200 pt-6">
+            <label htmlFor="findAGraveUrl" className="block text-sm font-semibold text-slate-700 mb-1">
+              Find a Grave URL
+            </label>
+            <p className="text-xs text-slate-500 mb-2">
+              Link this entry to Find a Grave to let visitors search further details, verify certificates, or view community photo updates.
+            </p>
+            <div className="relative">
+              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <LinkIcon className="h-4 w-4 text-slate-400" />
+              </div>
+              <input
+                id="findAGraveUrl"
+                name="findAGraveUrl"
+                type="url"
+                defaultValue={initialData?.findAGraveUrl || ""}
+                placeholder="https://www.findagrave.com/memorial/..."
+                className="w-full pl-10 pr-3 py-2 border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-blue-800"
+              />
+            </div>
+          </div>
 
           {/* Description */}
           <div className="col-span-2">

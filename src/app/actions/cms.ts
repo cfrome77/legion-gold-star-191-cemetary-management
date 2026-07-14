@@ -174,6 +174,7 @@ export async function saveMemorialAction(
   const deathDate = formData.get("deathDate")?.toString().trim() || null;
   const militaryBranch = formData.get("militaryBranch")?.toString().trim() || null;
   const militaryRank = formData.get("militaryRank")?.toString().trim() || null;
+  const findAGraveUrl = formData.get("findAGraveUrl")?.toString().trim() || null;
 
   const rawMapX = formData.get("mapX")?.toString().trim();
   const rawMapY = formData.get("mapY")?.toString().trim();
@@ -197,6 +198,7 @@ export async function saveMemorialAction(
     militaryRank,
     mapX,
     mapY,
+    findAGraveUrl,
   };
 
   if (id) {

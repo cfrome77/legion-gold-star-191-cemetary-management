@@ -14,7 +14,8 @@ import {
   ChevronRight,
   Plus,
   Compass,
-  Check
+  Check,
+  ExternalLink
 } from "lucide-react";
 
 interface RecordItem {
@@ -30,6 +31,7 @@ interface RecordItem {
   militaryRank: string | null;
   mapX: number | null;
   mapY: number | null;
+  findAGraveUrl: string | null;
 }
 
 interface CemeteryInteractivePortalProps {
@@ -454,6 +456,21 @@ export default function CemeteryInteractivePortal({
                         <p className="text-xs text-slate-600 line-clamp-4 leading-relaxed bg-white p-2.5 rounded-lg border border-slate-200">
                           {selectedPin.description || "No description overview provided yet."}
                         </p>
+
+                        {/* Find a Grave integration link in map tooltip */}
+                        {selectedPin.findAGraveUrl && (
+                          <div className="pt-2 border-t border-slate-100">
+                            <a
+                              href={selectedPin.findAGraveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center space-x-1.5 text-xs font-bold text-amber-600 hover:text-amber-700 hover:underline bg-amber-50 border border-amber-100 rounded-lg px-3 py-2 w-full justify-center transition-all"
+                            >
+                              <ExternalLink className="h-3.5 w-3.5" />
+                              <span>View on Find a Grave</span>
+                            </a>
+                          </div>
+                        )}
                       </div>
                     ) : (
                       <div className="text-center py-12 text-slate-400 space-y-2">
@@ -475,7 +492,7 @@ export default function CemeteryInteractivePortal({
                     const el = listRefs.current[selectedPin.id];
                     el?.scrollIntoView({ behavior: "smooth", block: "center" });
                   }}
-                  className="w-full text-center bg-blue-900 text-white rounded-xl py-2 text-xs font-semibold hover:bg-blue-800 transition-colors inline-flex items-center justify-center space-x-1 cursor-pointer"
+                  className="w-full text-center bg-blue-900 text-white rounded-xl py-2 text-xs font-semibold hover:bg-blue-800 transition-colors inline-flex items-center justify-center space-x-1 cursor-pointer animate-fadeIn"
                 >
                   <span>Read Full Historical Details</span>
                   <ChevronRight className="h-3.5 w-3.5" />
@@ -544,18 +561,33 @@ export default function CemeteryInteractivePortal({
                   </div>
 
                   {/* Pin status / Action indicator */}
-                  {mem.mapX !== null && mem.mapY !== null ? (
-                    <span className="self-start sm:self-center inline-flex items-center space-x-1 text-[10px] font-bold text-blue-800 bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-full">
-                      <Crosshair className="h-3 w-3 text-blue-800 shrink-0" />
-                      <span>Interactive Pin on Map</span>
-                    </span>
-                  ) : (
-                    plotMapUrl && (
-                      <span className="self-start sm:self-center inline-flex items-center space-x-1 text-[10px] font-bold text-slate-400 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-full">
-                        <span>No Pin Configured</span>
+                  <div className="flex items-center space-x-2 self-start sm:self-center">
+                    {mem.findAGraveUrl && (
+                      <a
+                        href={mem.findAGraveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()} // Prevent card mapping trigger
+                        className="inline-flex items-center space-x-1 text-[10px] font-bold text-amber-800 bg-amber-50 border border-amber-150 px-2.5 py-1 rounded-full hover:bg-amber-100 transition-all"
+                      >
+                        <ExternalLink className="h-3 w-3 text-amber-800 shrink-0" />
+                        <span>Find a Grave</span>
+                      </a>
+                    )}
+
+                    {mem.mapX !== null && mem.mapY !== null ? (
+                      <span className="inline-flex items-center space-x-1 text-[10px] font-bold text-blue-800 bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-full">
+                        <Crosshair className="h-3 w-3 text-blue-800 shrink-0" />
+                        <span>Interactive Pin on Map</span>
                       </span>
-                    )
-                  )}
+                    ) : (
+                      plotMapUrl && (
+                        <span className="inline-flex items-center space-x-1 text-[10px] font-bold text-slate-400 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-full">
+                          <span>No Pin Configured</span>
+                        </span>
+                      )
+                    )}
+                  </div>
                 </div>
 
                 {/* Grave Specific Info panel */}

@@ -47,6 +47,7 @@ async function main() {
       contactInfo: "Post 412 Commander - (555) 123-4567, email: oakridge@legion412.org",
       operatingHours: "Sunrise to Sunset",
       status: "ACTIVE",
+      plotMapUrl: "/sample-map.png",
     },
   });
 
@@ -87,6 +88,7 @@ async function main() {
       militaryRank: "Sergeant",
       mapX: 25.5,
       mapY: 40.0,
+      findAGraveUrl: "https://www.findagrave.com/memorial/54321/john-j-miller",
     },
   });
 
@@ -104,6 +106,7 @@ async function main() {
       militaryRank: "Lieutenant Commander",
       mapX: 65.0,
       mapY: 22.5,
+      findAGraveUrl: "https://www.findagrave.com/memorial/98765/robert-taft",
     },
   });
 
@@ -144,6 +147,7 @@ async function main() {
       militaryRank: "Private First Class",
       mapX: 45.0,
       mapY: 75.0,
+      findAGraveUrl: "https://www.findagrave.com/memorial/13579/alice-m-henderson",
     },
   });
 

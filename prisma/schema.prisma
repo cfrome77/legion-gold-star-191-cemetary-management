@@ -58,6 +58,7 @@ model Memorial {
   militaryRank           String?
   mapX                   Float?
   mapY                   Float?
+  findAGraveUrl          String?
   createdAt              DateTime @default(now())
   updatedAt              DateTime @updatedAt
   cemetery               Cemetery @relation(fields: [cemeteryId], references: [id], onDelete: Cascade)
