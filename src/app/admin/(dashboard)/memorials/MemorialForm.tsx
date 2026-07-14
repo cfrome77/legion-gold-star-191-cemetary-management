@@ -322,15 +322,15 @@ export default function MemorialForm({ id, initialData, cemeteries }: MemorialFo
                   </div>
                 )}
 
-                {/* Placed pin */}
+                {/* Placed pin - Solid GIS layout */}
                 {mapX !== null && mapY !== null && (
                   <div
                     style={{ left: `${mapX}%`, top: `${mapY}%` }}
-                    className="absolute h-5 w-5 -ml-2.5 -mt-2.5 flex items-center justify-center"
+                    className="absolute h-6 w-6 -ml-3 -mt-3 flex items-center justify-center z-20 pointer-events-none"
                   >
-                    <span className="absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75 animate-ping"></span>
-                    <div className="h-4 w-4 rounded-full bg-red-600 border-2 border-white shadow-md flex items-center justify-center">
-                      <div className="h-1.5 w-1.5 rounded-full bg-white"></div>
+                    <span className="absolute inline-flex h-5 w-5 rounded-full bg-red-200/80 border border-white shadow-xs"></span>
+                    <div className="h-3 w-3 rounded-full bg-red-600 border border-white shadow-md flex items-center justify-center">
+                      <div className="h-1 w-1 rounded-full bg-white"></div>
                     </div>
                   </div>
                 )}

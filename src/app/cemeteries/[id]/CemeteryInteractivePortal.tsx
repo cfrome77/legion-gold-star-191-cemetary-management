@@ -173,7 +173,7 @@ export default function CemeteryInteractivePortal({
           {isAuthorized && plotMapUrl && (
             <div className="flex items-center space-x-3 bg-blue-50/50 border border-blue-100 p-1.5 rounded-xl">
               <span className="text-xs font-bold text-blue-950 flex items-center">
-                <Compass className="h-4 w-4 mr-1 text-blue-900 animate-pulse" />
+                <Compass className="h-4 w-4 mr-1 text-blue-900" />
                 <span>Map Editor Mode</span>
               </span>
               <button
@@ -239,7 +239,7 @@ export default function CemeteryInteractivePortal({
               </span>
               {isEditorMode && (
                 <span className="flex items-center space-x-1.5">
-                  <span className="h-3 w-3 rounded-full bg-blue-600 border border-white shadow-xs animate-pulse"></span>
+                  <span className="h-3 w-3 rounded-full bg-blue-600 border border-white shadow-xs"></span>
                   <span className="text-blue-900">Draft Pin</span>
                 </span>
               )}
@@ -263,7 +263,7 @@ export default function CemeteryInteractivePortal({
                   className="max-h-[450px] w-auto object-contain pointer-events-none"
                 />
 
-                {/* Markers Overlay */}
+                {/* Markers Overlay - Solid, Professional GIS Styles */}
                 {memorials
                   .filter((m) => m.mapX !== null && m.mapY !== null)
                   .map((mem) => {
@@ -280,35 +280,35 @@ export default function CemeteryInteractivePortal({
                         }`}
                         title={mem.name}
                       >
-                        <span className={`absolute inline-flex h-full w-full rounded-full opacity-65 ${
+                        <span className={`absolute inline-flex h-5 w-5 rounded-full border border-white shadow-xs ${
                           isSelected
-                            ? "bg-red-400 animate-ping"
+                            ? "bg-red-200/80"
                             : mem.type === "GRAVE"
-                            ? "bg-purple-400"
-                            : "bg-amber-400"
+                            ? "bg-purple-200/80"
+                            : "bg-amber-200/80"
                         }`}></span>
-                        <div className={`h-4 w-4 rounded-full border-2 border-white shadow-md flex items-center justify-center transition-colors ${
+                        <div className={`h-3 w-3 rounded-full border border-white shadow-md flex items-center justify-center transition-colors relative z-10 ${
                           isSelected
                             ? "bg-red-600"
                             : mem.type === "GRAVE"
                             ? "bg-purple-700"
                             : "bg-amber-500"
                         }`}>
-                          <div className="h-1.5 w-1.5 rounded-full bg-white"></div>
+                          <div className="h-1 w-1 rounded-full bg-white"></div>
                         </div>
                       </button>
                     );
                   })}
 
-                {/* Draft Pin Overlay */}
+                {/* Draft Pin Overlay - Solid Blue target */}
                 {isEditorMode && draftPin && (
                   <div
                     style={{ left: `${draftPin.x}%`, top: `${draftPin.y}%` }}
                     className="absolute h-6 w-6 -ml-3 -mt-3 flex items-center justify-center z-20 pointer-events-none"
                   >
-                    <span className="absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75 animate-ping"></span>
-                    <div className="h-5 w-5 rounded-full bg-blue-600 border-2 border-white shadow-md flex items-center justify-center">
-                      <div className="h-2 w-2 rounded-full bg-white"></div>
+                    <span className="absolute inline-flex h-5 w-5 rounded-full bg-blue-200/80 border border-white shadow-xs"></span>
+                    <div className="h-3 w-3 rounded-full bg-blue-600 border border-white shadow-md flex items-center justify-center">
+                      <div className="h-1 w-1 rounded-full bg-white"></div>
                     </div>
                   </div>
                 )}
@@ -390,7 +390,7 @@ export default function CemeteryInteractivePortal({
                       </div>
                     ) : (
                       <div className="text-center py-12 text-slate-500 bg-white border border-slate-200 rounded-xl p-4 space-y-2 shadow-2xs">
-                        <Crosshair className="h-8 w-8 text-blue-500 animate-pulse mx-auto" />
+                        <Crosshair className="h-8 w-8 text-blue-500 mx-auto" />
                         <h5 className="text-xs font-bold text-slate-900">Place Pin on Map</h5>
                         <p className="text-[10px] text-slate-500 max-w-[180px] mx-auto leading-relaxed">
                           Click any blank spot on the map to set a marker pin for a veteran Rest Site or Monument.
