@@ -37,7 +37,7 @@ async function main() {
 
   console.log(`Created Users:\n - Admin: ${admin.username} (role: ${admin.role})\n - Editor: ${editor.username} (role: ${editor.role})`);
 
-  // 4. Create Cemeteries & Memorials
+  // 4. Create Cemeteries & Memorials & Graves
   const cemetery1 = await db.cemetery.create({
     data: {
       name: "Oakridge Veterans Cemetery",
@@ -57,6 +57,7 @@ async function main() {
       locationWithinCemetery: "Central Circle Garden",
       description: "A polished black granite wall honoring local service members from the Oakridge area.",
       historicalNotes: "Dedicated on Memorial Day 1974. Expanded in 2002 to add Gulf War veterans.",
+      type: "MEMORIAL",
     },
   });
 
@@ -67,6 +68,42 @@ async function main() {
       locationWithinCemetery: "Section A, West Side",
       description: "Bronze plaque and flagpole honoring World War I veterans from the county.",
       historicalNotes: "Erected in 1925, fully restored in 2012 by a local Boy Scout Eagle Scout project.",
+      type: "MEMORIAL",
+    },
+  });
+
+  // Add some Veteran Graves for Cemetery 1
+  await db.memorial.create({
+    data: {
+      cemeteryId: cemetery1.id,
+      name: "Sgt. John J. Miller",
+      locationWithinCemetery: "Section B, Row 3, Plot 14",
+      description: "Distinguished Service Cross recipient for valor during WWII.",
+      historicalNotes: "Fought in the European Theater, 101st Airborne Division. Participated in the D-Day landings.",
+      type: "GRAVE",
+      birthDate: "1918-04-12",
+      deathDate: "1944-06-06",
+      militaryBranch: "US Army",
+      militaryRank: "Sergeant",
+      mapX: 25.5,
+      mapY: 40.0,
+    },
+  });
+
+  await db.memorial.create({
+    data: {
+      cemeteryId: cemetery1.id,
+      name: "Lt. Commander Robert Taft",
+      locationWithinCemetery: "Section C, Row 1, Plot 5",
+      description: "Navy pilot during the Korean War, awarded the Distinguished Flying Cross.",
+      historicalNotes: "Flew over 50 combat missions. Local post commander from 1968 to 1972.",
+      type: "GRAVE",
+      birthDate: "1927-09-30",
+      deathDate: "1995-11-14",
+      militaryBranch: "US Navy",
+      militaryRank: "Lieutenant Commander",
+      mapX: 65.0,
+      mapY: 22.5,
     },
   });
 
@@ -89,6 +126,24 @@ async function main() {
       locationWithinCemetery: "Near main entrance",
       description: "An eternal flame monument dedicated to the brave local veterans of World War II.",
       historicalNotes: "Lit on Veterans Day 1948 by Post 88 charter members. Gas infrastructure upgraded in 1995.",
+      type: "MEMORIAL",
+    },
+  });
+
+  await db.memorial.create({
+    data: {
+      cemeteryId: cemetery2.id,
+      name: "Pfc. Alice M. Henderson",
+      locationWithinCemetery: "Section D, Row 2, Plot 8",
+      description: "Served as a nurse in the Women's Army Corps during WWII.",
+      historicalNotes: "Stationed in England and France. Life-long Maple Valley resident and volunteer.",
+      type: "GRAVE",
+      birthDate: "1921-02-15",
+      deathDate: "2015-08-03",
+      militaryBranch: "US Army (WAC)",
+      militaryRank: "Private First Class",
+      mapX: 45.0,
+      mapY: 75.0,
     },
   });
 
@@ -105,7 +160,7 @@ async function main() {
     },
   });
 
-  console.log("Created 3 cemeteries and 3 associated memorials.");
+  console.log("Created cemeteries, memorials, and veteran graves.");
   console.log("Seeding completed successfully!");
 }
 
