@@ -24,7 +24,7 @@ export default async function EditMemorialPage({ params }: PageProps) {
       },
     }),
     db.cemetery.findMany({
-      select: { id: true, name: true, plotMapUrl: true },
+      select: { id: true, name: true, plotMapUrl: true, gpsCoordinates: true },
       orderBy: { name: "asc" },
     }),
   ]);

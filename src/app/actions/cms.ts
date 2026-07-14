@@ -180,6 +180,7 @@ export async function saveMemorialAction(
   const rawMapY = formData.get("mapY")?.toString().trim();
   const mapX = rawMapX ? parseFloat(rawMapX) : null;
   const mapY = rawMapY ? parseFloat(rawMapY) : null;
+  const geojson = formData.get("geojson")?.toString().trim() || null;
 
   if (!cemeteryId || !name) {
     throw new Error("Cemetery and Name are required fields.");
@@ -198,6 +199,7 @@ export async function saveMemorialAction(
     militaryRank,
     mapX,
     mapY,
+    geojson,
     findAGraveUrl,
   };
 
@@ -249,6 +251,63 @@ export async function updateMemorialCoordinatesAction(
   revalidatePath("/admin/memorials");
   revalidatePath("/");
   revalidatePath(`/cemeteries/${memorial.cemeteryId}`);
+}
+
+// Action to update GeoJSON and coordinates for a memorial or grave
+export async function updateMemorialGeoJSONAction(
+  id: string,
+  geojson: string | null,
+  mapX: number | null = null,
+  mapY: number | null = null
+) {
+  const sessionUser = await validateSession();
+  if (!sessionUser) {
+    throw new Error("Unauthorized");
+  }
+
+  const memorial = await db.memorial.findUnique({
+    where: { id },
+    select: { cemeteryId: true },
+  });
+
+  if (!memorial) {
+    throw new Error("Record not found.");
+  }
+
+  await db.memorial.update({
+    where: { id },
+    data: {
+      geojson,
+      ...(mapX !== null ? { mapX } : {}),
+      ...(mapY !== null ? { mapY } : {}),
+    },
+  });
+
+  revalidatePath("/admin/memorials");
+  revalidatePath("/");
+  revalidatePath(`/cemeteries/${memorial.cemeteryId}`);
+}
+
+// Action to save cemetery perimeter GeoJSON
+export async function saveCemeteryPerimeterAction(
+  id: string,
+  perimeterGeoJSON: string | null
+) {
+  const sessionUser = await validateSession();
+  if (!sessionUser) {
+    throw new Error("Unauthorized");
+  }
+
+  await db.cemetery.update({
+    where: { id },
+    data: {
+      perimeterGeoJSON,
+    },
+  });
+
+  revalidatePath("/admin/cemeteries");
+  revalidatePath("/");
+  revalidatePath(`/cemeteries/${id}`);
 }
 
 // Action to delete a memorial
