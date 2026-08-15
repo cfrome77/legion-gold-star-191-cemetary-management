@@ -19,7 +19,7 @@ export default async function NewMemorialPage({ searchParams }: PageProps) {
   const prefilledMapY = resolvedSearchParams.mapY ? parseFloat(resolvedSearchParams.mapY) : null;
 
   const cemeteries = await db.cemetery.findMany({
-    select: { id: true, name: true, plotMapUrl: true },
+    select: { id: true, name: true, plotMapUrl: true, gpsCoordinates: true },
     orderBy: { name: "asc" },
   });
 

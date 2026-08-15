@@ -29,19 +29,20 @@ model Session {
 }
 
 model Cemetery {
-  id             String     @id @default(uuid())
-  name           String
-  address        String
-  gpsCoordinates String
-  description    String
-  contactInfo    String
-  operatingHours String
-  status         String     // "ACTIVE" or "INACTIVE"
-  plotMapUrl     String?
-  createdAt      DateTime   @default(now())
-  updatedAt      DateTime   @updatedAt
-  memorials      Memorial[]
-  photos         Photo[]
+  id               String     @id @default(uuid())
+  name             String
+  address          String
+  gpsCoordinates   String
+  description      String
+  contactInfo      String
+  operatingHours   String
+  status           String     // "ACTIVE" or "INACTIVE"
+  plotMapUrl       String?
+  perimeterGeoJSON String?
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+  memorials        Memorial[]
+  photos           Photo[]
 }
 
 model Memorial {
@@ -58,6 +59,7 @@ model Memorial {
   militaryRank           String?
   mapX                   Float?
   mapY                   Float?
+  geojson                String?
   findAGraveUrl          String?
   createdAt              DateTime @default(now())
   updatedAt              DateTime @updatedAt

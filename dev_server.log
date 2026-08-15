@@ -5,42 +5,11 @@
 ▲ Next.js 16.2.10 (Turbopack)
 - Local:         http://localhost:3000
 - Network:       http://192.168.0.2:3000
-✓ Ready in 548ms
+✓ Ready in 540ms
 
 ○ Compiling /cemeteries/[id] ...
- GET /cemeteries/1c7ff6ae-faca-4f5e-9965-804513d450ca 200 in 11.9s (next.js: 7.1s, application-code: 4.8s)
- GET /admin/login 200 in 828ms (next.js: 707ms, application-code: 121ms)
- GET /admin 200 in 1128ms (next.js: 916ms, application-code: 213ms)
- POST /admin/login 303 in 1452ms (next.js: 14ms, application-code: 1438ms)
-  └─ ƒ loginAction({"error":""}, {}) in 255ms src/actions/auth.ts
- GET /cemeteries/1c7ff6ae-faca-4f5e-9965-804513d450ca 200 in 357ms (next.js: 32ms, application-code: 325ms)
- GET /cemeteries/1c7ff6ae-faca-4f5e-9965-804513d450ca 200 in 192ms (next.js: 29ms, application-code: 163ms)
- GET /admin/login 200 in 62ms (next.js: 5ms, application-code: 57ms)
- GET /admin 200 in 163ms (next.js: 4ms, application-code: 159ms)
- POST /admin/login 303 in 321ms (next.js: 4ms, application-code: 317ms)
-  └─ ƒ loginAction({"error":""}, {}) in 138ms src/actions/auth.ts
- GET /cemeteries/1c7ff6ae-faca-4f5e-9965-804513d450ca 200 in 190ms (next.js: 24ms, application-code: 166ms)
- GET /cemeteries/1c7ff6ae-faca-4f5e-9965-804513d450ca 200 in 203ms (next.js: 31ms, application-code: 172ms)
- GET /admin/login 200 in 68ms (next.js: 4ms, application-code: 64ms)
- GET /admin 200 in 123ms (next.js: 3ms, application-code: 119ms)
- POST /admin/login 303 in 288ms (next.js: 4ms, application-code: 284ms)
-  └─ ƒ loginAction({"error":""}, {}) in 144ms src/actions/auth.ts
- GET /cemeteries/1c7ff6ae-faca-4f5e-9965-804513d450ca 200 in 177ms (next.js: 22ms, application-code: 154ms)
-✓ Compiled in 961ms
-✓ Compiled in 1136ms
- GET /cemeteries/dc29dfed-f7a4-4faa-a666-f8307e327123 200 in 3.3s (next.js: 2.4s, application-code: 855ms)
- GET /admin/login 200 in 205ms (next.js: 59ms, application-code: 146ms)
- GET /admin 200 in 201ms (next.js: 51ms, application-code: 149ms)
- POST /admin/login 303 in 420ms (next.js: 7ms, application-code: 412ms)
-  └─ ƒ loginAction({"error":""}, {}) in 172ms src/actions/auth.ts
- GET /cemeteries/dc29dfed-f7a4-4faa-a666-f8307e327123 200 in 205ms (next.js: 28ms, application-code: 177ms)
- GET /cemeteries/dc29dfed-f7a4-4faa-a666-f8307e327123 200 in 863ms (next.js: 235ms, application-code: 628ms)
- GET /admin/login 200 in 153ms (next.js: 10ms, application-code: 143ms)
- GET /admin 200 in 162ms (next.js: 15ms, application-code: 147ms)
- POST /admin/login 303 in 406ms (next.js: 7ms, application-code: 399ms)
-  └─ ƒ loginAction({"error":""}, {}) in 171ms src/actions/auth.ts
- GET /cemeteries/dc29dfed-f7a4-4faa-a666-f8307e327123 200 in 202ms (next.js: 26ms, application-code: 176ms)
-✓ Compiled in 1352ms
- GET /cemeteries/dc29dfed-f7a4-4faa-a666-f8307e327123 200 in 4.3s (next.js: 2.4s, application-code: 1926ms)
-✓ Compiled in 272ms
-✓ Compiled in 337ms
+ GET /cemeteries/dc29dfed-f7a4-4faa-a666-f8307e327123 404 in 15.4s (next.js: 11.0s, application-code: 4.4s)
+ GET /cemeteries/3663d871-9c37-4309-8e25-4b600b2fe811 200 in 1079ms (next.js: 40ms, application-code: 1039ms)
+[browser] Error: : you may have provided an invalid Mapbox access token. See https://docs.mapbox.com/api/guides/#access-tokens-and-token-scopes
+[browser] This page appears to be missing CSS declarations for Mapbox GL JS, which may cause the map to display incorrectly. Please ensure your page includes mapbox-gl.css, as described in https://www.mapbox.com/mapbox-gl-js/api/. (src/app/cemeteries/[id]/CemeteryMapboxEngine.tsx:131:19)
+[browser] Error: : you may have provided an invalid Mapbox access token. See https://docs.mapbox.com/api/guides/#access-tokens-and-token-scopes

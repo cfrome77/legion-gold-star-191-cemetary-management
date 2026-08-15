@@ -136,6 +136,8 @@ export default async function PublicCemeteryDetailPage({ params }: PageProps) {
               plotMapUrl={cemetery.plotMapUrl}
               isAuthorized={isAuthorized}
               cemeteryId={id}
+              cemeteryName={cemetery.name}
+              gpsCoordinates={cemetery.gpsCoordinates}
             />
           </div>
 
